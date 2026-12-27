@@ -335,16 +335,41 @@ form .agree{display:flex;gap:12px;cursor:pointer}.agree input{flex-shrink:0;widt
 .shop-home[inert]:has(.phone-tour) .tour-stage{touch-action:none}
 html:has(.shop-home[inert] .phone-tour){overflow:hidden}
 .tour-stage{position:sticky;top:0;isolation:isolate;overflow:hidden;height:100dvh;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
-.tour-spread{display:flex;position:absolute;inset:0;overflow:hidden;background:#1b140c;visibility:hidden;backface-visibility:hidden}
-.tour-spread:after{content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:-4px;width:4px;background:linear-gradient(90deg,#291a0a,#a57744,#362615);box-shadow:1px 0 7px #160d0685}
-.tour-cabinet{position:relative;height:100%;flex:1;min-width:0;overflow:hidden}
-.tour-light{position:absolute;inset:-24px;filter:blur(17px) brightness(.66);background:center / cover;pointer-events:none}
-.tour-picture{
+.tour-light{position:absolute;inset:-38px;filter:blur(26px) brightness(.49);background:center / cover;pointer-events:none}
+.tour-band{
+ --frame:min(100vw,calc((100dvh - var(--top-h) - var(--nav-h)) * .91));
+ --fade:clamp(0px,calc((100vw - var(--frame)) / 2),5%);
+ --edges:linear-gradient(90deg,transparent,#000 var(--fade),#000 calc(100% - var(--fade)),transparent);
+ --ends:linear-gradient(transparent,#000 7%,#000 93%,transparent);
  position:absolute;left:50%;top:calc(50% + (var(--top-h) - var(--nav-h)) / 2);
- transform:translate(-50%,-48%);aspect-ratio:941/1672;
- width:min(100%,calc((100dvh - var(--top-h) - var(--nav-h)) * .91));
+ transform:translate(-50%,-48%);width:var(--frame);aspect-ratio:941/1672;
+ overflow:hidden;overflow:clip;background:#261c0f;
+ -webkit-mask-image:var(--ends),var(--edges);-webkit-mask-composite:source-in;
+ mask-image:var(--ends),var(--edges);mask-composite:intersect;
 }
-.tour-picture .room-photo{mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.tour-strip,.tour-spread,.tour-cabinet,.tour-picture,.tour-join{position:absolute;top:0;left:0;width:100%;height:100%}
+.tour-strip{will-change:transform}
+/* Keep the original garments and their hangers intact. Only the architecture
+   between neighboring displays comes from the connecting photographs. */
+.tour-join{
+ --blend:linear-gradient(90deg,transparent 32%,#000 35%,#000 64%,transparent 67%);
+ pointer-events:none;z-index:1;background:#272315;
+ -webkit-mask-image:var(--blend);mask-image:var(--blend);
+}
+.tour-join img{display:block;width:100%;height:100%}
+.tour-join[data-join=p3]{--blend:linear-gradient(90deg,transparent 30%,#000 34%,#000 65.5%,transparent 68%)}
+.tour-join[data-join=p4]{--blend:linear-gradient(90deg,transparent 33.5%,#000 37%,#000 64%,transparent 68%)}
+/* Carry the whole cornice or the whole seat across the join without
+   extending the blend onto the neighboring apparel. */
+.tour-join:is([data-join=p3],[data-join=w0],[data-join=w1]){
+ -webkit-mask-image:var(--blend),var(--detail);mask-image:var(--blend),var(--detail);
+ -webkit-mask-position:center,var(--anchor,top);mask-position:center,var(--anchor,top);
+ -webkit-mask-size:100% 100%,100% var(--height);mask-size:100% 100%,100% var(--height);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat
+}
+.tour-join[data-join=p3]{
+ --detail:linear-gradient(90deg,transparent 18%,#000 28%,#000 74%,transparent 86%);--height:8.4%
+}
 .shop-home .tour-picture .salon-point{opacity:var(--points,1);transition:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
 .tour-picture .salon-dot{width:clamp(13px,3.6vw,17px);background:#190f075c;box-shadow:0 0 0 3px #fffaec17,0 1px 5px #130b04a8;border-color:#fffcf3ed}
 .tour-foot{
@@ -375,11 +400,22 @@ html:has(.shop-home[inert] .phone-tour){overflow:hidden}
  .phone-tour.paired{--nav-h:calc(42px + var(--safe-b));--top-h:calc(41px + var(--safe-t))}
  .shop-home:has(.paired) .shop-top{padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))}
  .shop-home:has(.paired) .shop-top .wordmark{width:clamp(128px,16vw,170px)}
- .paired .tour-picture{aspect-ratio:1672/941;width:min(109%,calc((100dvh - var(--top-h) - var(--nav-h)) * 3.55));transform:translate(-50%,-41%)}
- .paired [data-display="reserve"] .tour-picture{width:min(109%,calc((100dvh - var(--top-h) - var(--nav-h)) * 3.47));transform:translate(-52%,-46%)}
- .paired [data-display="clubcourt"] .tour-picture{width:min(111%,calc((100dvh - var(--top-h) - var(--nav-h)) * 2.49));transform:translate(-50%,-50%)}
+ .paired .tour-band{
+  --frame:min(100vw,calc((100dvh - var(--top-h) - var(--nav-h)) * 2.49));
+  --ends:linear-gradient(transparent,#000 5%,#000 95%,transparent);
+  transform:translate(-50%,-50%);aspect-ratio:1672/941
+ }
+ .paired [data-display="layers"] .tour-picture{left:-10%;width:120%;height:120%}
+ .paired [data-display="reserve"] .tour-picture{left:-12%;top:-5.5%;width:120%;height:120%}
+ .tour-join[data-join=w0]{
+  --blend:linear-gradient(90deg,transparent 32%,#000 34%,#000 66%,transparent 69%);
+  --detail:linear-gradient(90deg,transparent 50%,#000 63%,#000 71%,transparent 75%);--anchor:bottom;--height:31%
+ }
+ .tour-join[data-join=w1]{
+  --blend:linear-gradient(90deg,transparent 27.6%,#000 29.5%,#000 70%,transparent 74%);
+  --detail:linear-gradient(90deg,transparent 6%,#000 13%,#000 85%,transparent 92%);--height:16%
+ }
  .paired .tour-light{filter:blur(19px) brightness(.34)}
- .paired .tour-picture .room-photo{mask-image:none;-webkit-mask-image:none}
  .paired .tour-foot{display:flex;gap:16px;align-items:center;padding:18px max(16px,env(safe-area-inset-right,0px)) var(--safe-b) max(16px,env(safe-area-inset-left,0px));height:calc(18px + var(--nav-h));background:linear-gradient(transparent,#100c07d4 35%,#100d09ec)}
  .paired .tour-status{display:flex;align-items:center;gap:17px;margin:0;height:42px}
  .paired .tour-foot h1{height:1px;width:1px;overflow:hidden;clip-path:inset(50%);position:absolute}
