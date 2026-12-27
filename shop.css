@@ -367,6 +367,8 @@ html:has(.shop-home[inert] .phone-tour){overflow:hidden}
 .tour-foot nav button[aria-pressed=true]{opacity:1;color:#ffdfa0}
 .tour-foot nav button:first-child{margin-left:-11px}
 .tour-foot nav button:last-child{margin-right:-11px}
+.tour-foot nav button:is(:first-child,:last-child){width:44px;min-height:44px;opacity:1}
+.tour-foot nav button:is(:first-child,:last-child) svg{width:24px;height:24px;stroke-width:1.6}
 .tour-foot nav button:disabled{opacity:.38}
 .tour-tip{max-width:370px;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(90vw,370px);padding:10px 15px;color:#192f25;background:#fffdf5;text-shadow:none;font-size:14px;box-shadow:0 3px 15px #0004}
 @media(orientation:landscape){
