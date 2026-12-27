@@ -312,6 +312,96 @@ form .agree{display:flex;gap:12px;cursor:pointer}.agree input{flex-shrink:0;widt
 .wood-oc{opacity:.58}
 @media (hover:hover){.salon-point:hover .salon-dot{box-shadow:0 0 0 4px #fffbef29,0 2px 8px #0a09077d}}
 @media (max-height:420px){.salon .salon-tag{padding:6px 9px}.peek-cover,.peek-cover>div{height:60px}.peek-cover{width:52px}}
+/* The same six cabinets form three spreads when a phone is turned. */
+.phone-tour{
+ --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+ --nav-h:calc(99px + var(--safe-b));--top-h:calc(56px + var(--safe-t));
+ position:relative;color:#fffaf0;overflow-anchor:none;background:#1f1a10;
+}
+.shop-home:has(.phone-tour) .shop-top{
+ position:fixed;top:0;left:0;right:0;
+ padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 38px max(12px,env(safe-area-inset-left,0px));
+ background:linear-gradient(#160f08eb,#150e0780 53%,transparent);
+}
+.shop-home:has(.phone-tour[data-gone]) .shop-top{visibility:hidden}
+.shop-home:has(.phone-tour) .shop-top .wordmark{width:clamp(132px,41vw,188px)}
+.shop-home:has(.phone-tour) .shop-top .desktop,.shop-home:has(.phone-tour) .shop-top .tools span{display:none}
+.shop-home:has(.phone-tour) .shop-top .nav.mobile{display:flex}
+.shop-home:has(.phone-tour) .shop-top .nav{gap:0}
+.shop-home:has(.phone-tour) .shop-top :is(a,button):not(.wordmark){min-width:42px;min-height:44px;justify-content:center}
+.shop-home:has(.phone-tour) .shop-top .guest-jump{justify-content:flex-start;padding-left:5px}
+.shop-home:has(.phone-tour) .shop-top .access-link{margin-right:6px}
+.phone-tour+.buyer-down{display:none!important}
+.shop-home[inert]:has(.phone-tour) .tour-stage{touch-action:none}
+html:has(.shop-home[inert] .phone-tour){overflow:hidden}
+.tour-stage{position:sticky;top:0;isolation:isolate;overflow:hidden;height:100dvh;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.tour-spread{display:flex;position:absolute;inset:0;overflow:hidden;background:#1b140c;visibility:hidden;backface-visibility:hidden}
+.tour-spread:after{content:"";position:absolute;pointer-events:none;top:0;bottom:0;left:-4px;width:4px;background:linear-gradient(90deg,#291a0a,#a57744,#362615);box-shadow:1px 0 7px #160d0685}
+.tour-cabinet{position:relative;height:100%;flex:1;min-width:0;overflow:hidden}
+.tour-light{position:absolute;inset:-24px;filter:blur(17px) brightness(.66);background:center / cover;pointer-events:none}
+.tour-picture{
+ position:absolute;left:50%;top:calc(50% + (var(--top-h) - var(--nav-h)) / 2);
+ transform:translate(-50%,-48%);aspect-ratio:941/1672;
+ width:min(100%,calc((100dvh - var(--top-h) - var(--nav-h)) * .91));
+}
+.tour-picture .room-photo{mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 93%,transparent)}
+.shop-home .tour-picture .salon-point{opacity:var(--points,1);transition:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+.tour-picture .salon-dot{width:clamp(13px,3.6vw,17px);background:#190f075c;box-shadow:0 0 0 3px #fffaec17,0 1px 5px #130b04a8;border-color:#fffcf3ed}
+.tour-foot{
+ position:absolute;z-index:3;bottom:0;left:0;right:0;pointer-events:none;
+ height:calc(var(--nav-h) + 45px);padding:45px clamp(14px,4.3vw,48px) var(--safe-b);
+ background:linear-gradient(transparent,#100c07c7 42%,#100d09f5);text-shadow:0 1px 4px #170b03ad;
+}
+.tour-foot button{color:inherit;pointer-events:auto;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:38px;gap:4px;text-shadow:inherit}
+.tour-foot :focus-visible{outline-color:#fff}
+.tour-foot nav,.tour-status,.tour-line{max-width:620px;margin:auto}
+.tour-status{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:49px}
+.tour-status h1{font:normal clamp(23px,6.7vw,31px)/1 var(--serif);letter-spacing:-.025em}
+.tour-status button{justify-self:end;font-size:12px;letter-spacing:.025em}
+.tour-count{font:normal 12px/1 Arial,sans-serif;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.tour-count span{opacity:.74}
+.tour-line{height:1px;background:#fff6df54}
+.tour-line i{height:1px;background:#f6da9c;transform:scaleX(var(--tour-progress));transform-origin:left;display:block}
+.tour-foot nav{display:flex;align-items:center;justify-content:space-between;height:47px}
+.tour-foot nav button{font-size:clamp(12px,3.53vw,16px);opacity:.78}
+.tour-foot nav button[aria-pressed=true]{opacity:1;color:#ffdfa0}
+.tour-foot nav button:first-child{margin-left:-11px}
+.tour-foot nav button:last-child{margin-right:-11px}
+.tour-foot nav button:disabled{opacity:.38}
+.tour-tip{max-width:370px;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:min(90vw,370px);padding:10px 15px;color:#192f25;background:#fffdf5;text-shadow:none;font-size:14px;box-shadow:0 3px 15px #0004}
+@media(orientation:landscape){
+ .phone-tour.paired{--nav-h:calc(42px + var(--safe-b));--top-h:calc(41px + var(--safe-t))}
+ .shop-home:has(.paired) .shop-top{padding:env(safe-area-inset-top,0px) max(14px,env(safe-area-inset-right,0px)) 12px max(14px,env(safe-area-inset-left,0px))}
+ .shop-home:has(.paired) .shop-top .wordmark{width:clamp(128px,16vw,170px)}
+ .paired .tour-picture{aspect-ratio:1672/941;width:min(109%,calc((100dvh - var(--top-h) - var(--nav-h)) * 3.55));transform:translate(-50%,-41%)}
+ .paired [data-display="reserve"] .tour-picture{width:min(109%,calc((100dvh - var(--top-h) - var(--nav-h)) * 3.47));transform:translate(-52%,-46%)}
+ .paired [data-display="clubcourt"] .tour-picture{width:min(111%,calc((100dvh - var(--top-h) - var(--nav-h)) * 2.49));transform:translate(-50%,-50%)}
+ .paired .tour-light{filter:blur(19px) brightness(.34)}
+ .paired .tour-picture .room-photo{mask-image:none;-webkit-mask-image:none}
+ .paired .tour-foot{display:flex;gap:16px;align-items:center;padding:18px max(16px,env(safe-area-inset-right,0px)) var(--safe-b) max(16px,env(safe-area-inset-left,0px));height:calc(18px + var(--nav-h));background:linear-gradient(transparent,#100c07d4 35%,#100d09ec)}
+ .paired .tour-status{display:flex;align-items:center;gap:17px;margin:0;height:42px}
+ .paired .tour-foot h1{height:1px;width:1px;overflow:hidden;clip-path:inset(50%);position:absolute}
+ .paired .tour-line{position:absolute;top:18px;left:0;right:0;max-width:none}
+ .paired .tour-foot nav{max-width:740px;flex:1;margin:0 auto;height:42px}
+ .paired .tour-foot nav button{min-height:40px;font-size:clamp(12px,1.75vw,16px)}
+ .paired .tour-foot nav button:first-child{margin-left:0}
+ .paired .salon-dot{width:clamp(10px,3.2dvh,15px)}
+}
+@media(orientation:landscape) and (max-width:750px){
+ .paired .tour-count,.paired .tour-scroll{display:none}
+ .paired .tour-foot,.paired .tour-foot nav{gap:0}
+}
+@media(orientation:landscape) and (max-width:535px){
+ .paired .tour-foot nav button,.paired .tour-status button{font-size:11px}
+ .paired .tour-foot nav button{min-width:28px}
+ .paired .tour-status svg{display:none}
+}
+@media(max-width:360px){
+ .shop-home:has(.phone-tour) .shop-top{padding-inline:5px}
+ .shop-home:has(.phone-tour) .shop-top .wordmark{width:125px}
+ .phone-tour .tour-status h1{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.phone-tour *{transition:none!important}}
 
 /* A fifteen-second title sequence, composed over the live room. */
 .opening-film{position:fixed;inset:0;z-index:25;display:grid;place-items:center;isolation:isolate;color:#fff9e9;overflow:hidden;user-select:none;overscroll-behavior:contain}
