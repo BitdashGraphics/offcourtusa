@@ -300,6 +300,14 @@ form .agree{display:flex;gap:12px;cursor:pointer}.agree input{flex-shrink:0;widt
 @media(min-aspect-ratio:5/4) and (max-aspect-ratio:5/3){.room-scene{width:min(118vw,177.69dvh)}}
 @media(max-width:700px) and (orientation:portrait){.room-scene{width:174dvh;top:-1dvh}}
 
+.rack-art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.rack-piece{filter:drop-shadow(1.2px 3px 3px #140600aa)}
+.salon-tag small{display:block;color:#2c5139;margin-top:5px;font-size:.875rem;font-weight:500}
+
+.salon-point[data-code^="OC-M09"] .salon-dot,.salon-point[data-code^="OC-M17"] .salon-dot{left:29%;top:35%}
+[data-wall="clubhouse"] .salon-point[data-code^="OC-M17"] .salon-dot{left:50%;top:54%}
+.salon-point[data-code^="OC-M15"] .salon-dot,.salon-point[data-code^="OC-M10"] .salon-dot{left:32%}
+
 /* A fifteen-second title sequence, composed over the live room. */
 .opening-film{position:fixed;inset:0;z-index:25;display:grid;place-items:center;isolation:isolate;color:#fff9e9;overflow:hidden;user-select:none;overscroll-behavior:contain}
 .film-glass,.film-exposure,.film-exposure picture,.film-exposure img,.film-exposure video{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
