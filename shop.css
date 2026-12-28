@@ -310,6 +310,8 @@ form .agree{display:flex;gap:12px;cursor:pointer}.agree input{flex-shrink:0;widt
 .peek-cover img{max-width:none;display:block;object-fit:contain;height:100%;mix-blend-mode:multiply}
 .salon-point .salon-dot{top:50%;left:50%}
 .wood-oc{opacity:.58}
+.product .fitImage{cursor:default;touch-action:pan-y pinch-zoom}
+.house-trim{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 @media (hover:hover){.salon-point:hover .salon-dot{box-shadow:0 0 0 4px #fffbef29,0 2px 8px #0a09077d}}
 @media (max-height:420px){.salon .salon-tag{padding:6px 9px}.peek-cover,.peek-cover>div{height:60px}.peek-cover{width:52px}}
 /* The same six cabinets form three spreads when a phone is turned. */
@@ -335,6 +337,8 @@ form .agree{display:flex;gap:12px;cursor:pointer}.agree input{flex-shrink:0;widt
 .shop-home[inert]:has(.phone-tour) .tour-stage{touch-action:none}
 html:has(.shop-home[inert] .phone-tour){overflow:hidden}
 .tour-stage{position:sticky;top:0;isolation:isolate;overflow:hidden;height:100dvh;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.tour-stage:not([data-catalog-edge]){touch-action:pinch-zoom}
+html:has(.phone-tour):not(:has(.live-book)){overscroll-behavior-y:none}
 .tour-light{position:absolute;inset:-38px;filter:blur(26px) brightness(.49);background:center / cover;pointer-events:none}
 .tour-band{
  --frame:min(100vw,calc((100dvh - var(--top-h) - var(--nav-h)) * .91));
